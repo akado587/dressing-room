@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>غرفة الملابس: 4 أشكال</title><meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<meta property="og:title" content="غرفة الملابس: 4 أشكال للتسريحة"><meta property="og:description" content="لف داخل الغرفة بإصبعك، نهار ومساء"><meta property="og:image" content="https://akado587.github.io/dressing-room/pic/og.jpg">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(a4.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}@font-face{font-family:P;font-weight:600;src:url(a6.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:P;font-weight:400;src:url(l4.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}@font-face{font-family:P;font-weight:600;src:url(l6.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{margin:0;background:#fbf9f6;color:#26221e;font:400 16px/1.6 P,"Geeza Pro",Tahoma,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #6b4a2f;outline-offset:2px}
+.in{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding-top:16px;padding-bottom:10px;display:flex;align-items:center;justify-content:space-between}h1{font-size:21px;line-height:1.3;margin:0;font-weight:600}
+.seg{display:flex;background:#e6ded3;border-radius:12px;padding:3px}.seg button{height:42px;padding:0 16px;border-radius:9px;white-space:nowrap}.seg .on{background:#6b4a2f;color:#fff}
+#pick{display:flex;max-width:680px;margin:0 auto}#pick button{flex:1 1 0;min-width:0;margin-left:8px;padding:0;text-align:center;font-size:14px;line-height:1.35}#pick button:last-child{margin-left:0}#pick span{display:block;border-radius:10px;overflow:hidden;border:3px solid transparent;margin-bottom:5px}#pick img{display:block;width:100%;height:auto}#pick .on span{border-color:#6b4a2f}#pick .on{font-weight:600;color:#6b4a2f}
+#vp{position:relative;height:62vh;min-height:330px;max-height:640px;margin-top:12px;background:#cfc7bc;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+#vp:active{cursor:grabbing}.full #vp{position:fixed;top:0;right:0;bottom:0;left:0;height:auto;max-height:none;margin:0;z-index:9;touch-action:none}.full{overflow:hidden}
+#cv{position:absolute;top:0;right:0;width:100%;height:100%;display:block}#vp.flat{background-size:cover;background-position:center;cursor:default}
+#pts{position:absolute;right:8px;left:8px;bottom:12px;display:flex;justify-content:center;z-index:3}#pts button,#fs{background:rgba(255,255,255,.93);color:#26221e;border-radius:10px;height:44px;padding:0 13px;margin:0 3px;white-space:nowrap}#pts .on{background:#26221e;color:#fff}
+#fs{position:absolute;top:12px;left:10px;z-index:3;margin:0}#hint,#wait{position:absolute;top:12px;right:12px;z-index:3;background:rgba(38,34,30,.75);color:#fff;border-radius:10px;padding:8px 13px;font-size:15px;pointer-events:none}#wait{top:auto;bottom:70px;right:50%;-webkit-transform:translateX(50%);transform:translateX(50%)}[hidden]{display:none!important}
+h2{font-size:20px;line-height:1.35;margin:26px 0 4px;font-weight:600}.d{margin:0 0 10px}
+table{border-collapse:collapse;width:100%;max-width:560px}td{padding:8px 0;border-bottom:1px solid #e3dbd0}td:last-child{text-align:left;font-weight:600}
+.g{margin:14px -5px 0;overflow:hidden}.g figure{float:right;width:50%;margin:0;padding:5px}.g img{display:block;width:100%;height:auto;border-radius:10px;background:#e6ded3}.g figcaption{font-size:14px;color:#5f5347;padding-top:3px}
+.pdf{display:block;text-align:center;background:#6b4a2f;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:14px;margin:26px 0 10px}.s{font-size:14px;color:#5f5347;padding-bottom:34px}
+@media(max-width:560px){#pick button{font-size:12.5px;margin-left:6px}.g figure{width:100%}#pts button{padding:0 10px;font-size:15px}h1{font-size:19px}.seg button{padding:0 13px}}
+</style></head><body>
+<div class="in"><header><h1>غرفة الملابس</h1><div class="seg" role="group" aria-label="الإضاءة"><button id="e">مساء</button><button id="d">نهار</button></div></header><div id="pick" role="group" aria-label="اختر الشكل"></div></div>
+<div id="vp" aria-label="صورة تلف حولك داخل الغرفة" role="img"><canvas id="cv"></canvas><div id="hint">لف بإصبعك يمين ويسار</div><button id="fs">شاشة كاملة</button><div id="wait" hidden>لحظة</div><div id="pts" role="group" aria-label="مكان الوقوف"></div></div>
+<main class="in"><h2 id="n"></h2><p class="d" id="t"></p><table><tbody id="s"></tbody></table><div class="g" id="g"></div>
+<h2>الدولاب</h2><p class="d">نفس الدولاب مع كل الأشكال، والتقسيمة من جوه هي المتفق عليها مع المحل.</p><div class="g"><figure><img loading="lazy" src="pic/w_a_e.jpg" width="1200" height="800" alt="الدولاب من جهة الباب"><figcaption>من الباب</figcaption></figure><figure><img loading="lazy" src="pic/w_b_e.jpg" width="1200" height="800" alt="الدولاب من جهة الشباك"><figcaption>من الشباك</figcaption></figure><figure><img loading="lazy" src="pic/w_a_o.jpg" width="1200" height="800" alt="الجدار الطويل من جوه"><figcaption>الجدار الطويل من جوه</figcaption></figure><figure><img loading="lazy" src="pic/w_b_o.jpg" width="1200" height="800" alt="جدار الباب من جوه"><figcaption>جدار الباب من جوه</figcaption></figure></div>
+<a class="pdf" href="dressing-room.pdf">افتح ملف الـPDF بالمقاسات</a><p class="s">كل المقاسات بالسنتيمتر. الصور من نموذج ثلاثي الأبعاد، والمحل يأكد المقاسات قبل التصنيع. الخشب K022 SN.</p></main>
+<script>
+(function(){
+var D=[
+{i:'v2420',c:'24-20',n:'مراية كاملة جنب الشباك',a:'مراية كاملة',t:'مراية من الأرض لين السقف وما يقطعها شي، وجنبها طاولة رخام ومراية مدورة منوّرة.',s:[['الطاولة','170 × 46'],['ارتفاع الطاولة','80'],['المراية الطويلة','98 × 280'],['المراية المدورة','قطر 100'],['التخزين','درجين']]},
+{i:'v305',c:'3-5',n:'الدائرة الكبيرة والرخام',a:'الدائرة الكبيرة',t:'مراية دائرية كبيرة تنزل ورا الطاولة، وجنبها خشب مضلّع ورفين منوّرة.',s:[['الطاولة','268 × 46'],['ارتفاع الطاولة','80'],['المراية','قطر 196'],['التخزين','درجين ورفين']]},
+{i:'v703',c:'7-3',n:'مراية عريضة وبرج رفوف',a:'برج الرفوف',t:'مراية عريضة والنور حولها كلها، تحتها شريط معلّق، وجنبها رفوف منوّرة من الأرض لين السقف.',s:[['الطاولة','218 × 42'],['ارتفاع الطاولة','80'],['المراية','194 × 158'],['برج الرفوف','50 × 280'],['التخزين','3 أدراج و7 رفوف']]},
+{i:'v9901',c:'جديد-1',n:'جدار مراية وعمود رفوف',a:'جدار المراية',t:'مراية كبيرة من الأرض لين السقف، قدامها شريط رخام نحيف، وجنبها عمود رفوف منوّر.',s:[['الطاولة','212 × 44'],['ارتفاع الطاولة','80'],['المراية','210 × 280'],['عمود الرفوف','56 × 280'],['التخزين','3 أدراج و7 رفوف']]}];
+var P=[['m','قدام التسريحة',90],['d','من الباب',-30],['w','من الشباك',-146]];
+function $(i){return document.getElementById(i)}
+var vp=$('vp'),k=0,l='e',q=0,yaw=90,pitch=-4,ready=false,turn=0,spin=true,down=null,vel=0,last=0;
+try{var o=JSON.parse(localStorage.getItem('dr4')||'{}');if(o.k>=0&&o.k<4)k=o.k;if(o.l==='d')l='d'}catch(x){}
+$('pick').innerHTML=D.map(function(d,i){return '<button data-i="'+i+'"><span><img src="pic/'+d.i+'_t.jpg" width="360" height="300" alt=""></span>'+(i+1)+'. '+d.a+'</button>'}).join('');
+$('pts').innerHTML=P.map(function(p,i){return '<button data-i="'+i+'">'+p[1]+'</button>'}).join('');
+function each(b,i){for(var j=0;j<b.length;j++){var on=j===i;b[j].className=on?'on':'';b[j].setAttribute('aria-pressed',on)}}
+var cv=$('cv'),gl=null,U={},T=[];
+function init(){try{gl=cv.getContext('webgl',{alpha:false,antialias:false})||cv.getContext('experimental-webgl')}catch(x){gl=null}if(!gl)return false;
+function sh(t,c){var h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);return h}var g=gl.createProgram();
+gl.attachShader(g,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(g,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t0,t1,t2,t3,t4,t5;uniform mat3 m;uniform vec2 a;vec2 c(vec2 u){return clamp(u*.5+.5,.0005,.9995);}void main(){vec3 d=m*vec3(v*a,-1.),q=abs(d);vec4 o;if(q.y>q.x&&q.y>q.z){if(d.y>0.)o=texture2D(t4,c(vec2(d.x,d.z)/q.y));else o=texture2D(t5,c(vec2(d.x,-d.z)/q.y));}else if(q.z>q.x){if(d.z<0.)o=texture2D(t0,c(vec2(d.x,d.y)/q.z));else o=texture2D(t2,c(vec2(-d.x,d.y)/q.z));}else{if(d.x>0.)o=texture2D(t1,c(vec2(d.z,d.y)/q.x));else o=texture2D(t3,c(vec2(-d.z,d.y)/q.x));}gl_FragColor=o;}'));
+gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS)){gl=null;return false}gl.useProgram(g);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(g,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+U.m=gl.getUniformLocation(g,'m');U.a=gl.getUniformLocation(g,'a');for(var i=0;i<6;i++)gl.uniform1i(gl.getUniformLocation(g,'t'+i),i);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);return true}
+function draw(){if(!gl||!ready)return;var w=vp.clientWidth,h=vp.clientHeight,r=Math.min(window.devicePixelRatio||1,2),W=Math.round(w*r),H=Math.round(h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
+var ty=w<h?Math.tan(39*Math.PI/180):Math.min(Math.tan(34*Math.PI/180),1.15*h/w),y=yaw*Math.PI/180,x=pitch*Math.PI/180,cy=Math.cos(y),sy=Math.sin(y),cx=Math.cos(x),sx=Math.sin(x);
+gl.uniform2f(U.a,ty*w/h,ty);gl.uniformMatrix3fv(U.m,false,[cy,0,-sy,sy*sx,cx,cy*sx,sy*cx,-sx,cy*cx]);gl.drawArrays(gl.TRIANGLES,0,3)}
+function flat(){$('hint').hidden=true;$('pts').hidden=true;cv.style.display='none';vp.className='flat';vp.style.backgroundImage='url(pic/'+D[k].i+'_front_'+l+'.jpg)'}
+function load(){if(!gl)return flat();var my=++turn,n=0,I=[],w=setTimeout(function(){if(my===turn)$('wait').hidden=false},250);
+function ok(){if(++n<6||my!==turn)return;clearTimeout(w);$('wait').hidden=true;for(var i=0;i<6;i++){var o=T[i];gl.activeTexture(gl.TEXTURE0+i);T[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,I[i]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(o)gl.deleteTexture(o)}ready=true;draw()}
+for(var f=0;f<6;f++){I[f]=new Image();I[f].onload=ok;I[f].onerror=function(){if(my===turn){$('wait').hidden=false;$('wait').textContent='ما تحمّلت الصورة. حدّث الصفحة.'}};I[f].src='pano/'+D[k].i+'_'+P[q][0]+'_'+l+'_'+f+'.jpg'}}
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ready=false;gl=null;T=[]});cv.addEventListener('webglcontextrestored',function(){if(init())load()});
+function text(){var d=D[k];each($('pick').children,k);each($('pts').children,q);$('e').className=l==='e'?'on':'';$('d').className=l==='d'?'on':'';$('n').textContent=(k+1)+'. '+d.n;$('t').textContent=d.t;$('s').innerHTML=d.s.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[1].indexOf('×')>0?'<bdi dir="ltr">'+r[1]+'</bdi>':r[1])+'</td></tr>'}).join('');
+var G=[['front_'+l,'من قدام'],['win_e','من جهة الشباك'],['close_e','عن قرب'],['door_d','من جهة الباب']];$('g').innerHTML=G.map(function(r){return '<figure><img loading="lazy" src="pic/'+d.i+'_'+r[0]+'.jpg" width="1200" height="800" alt="'+d.n+'، '+r[1]+'"><figcaption>'+r[1]+'</figcaption></figure>'}).join('');try{localStorage.setItem('dr4',JSON.stringify({k:k,l:l}))}catch(x){}}
+function set(){text();load()}
+$('pick').onclick=function(e){var b=e.target.closest('button');if(b){k=+b.getAttribute('data-i');set()}};
+$('pts').onclick=function(e){var b=e.target.closest('button');if(b){q=+b.getAttribute('data-i');yaw=P[q][2];pitch=-4;vel=0;set()}};
+$('e').onclick=function(){l='e';set()};$('d').onclick=function(){l='d';set()};
+$('fs').onclick=function(){var f=document.documentElement.classList.toggle('full');$('fs').textContent=f?'رجوع':'شاشة كاملة';draw()};
+function start(x,y){down=[x,y];spin=false;vel=0;$('hint').hidden=true}
+function move(x,y,both){if(!down)return;var s=(vp.clientWidth<vp.clientHeight?.19:.11),dx=(x-down[0])*s;yaw+=dx;vel=dx;if(both)pitch=Math.max(-55,Math.min(55,pitch+(y-down[1])*s));down=[x,y];draw()}
+function end(){down=null}
+vp.addEventListener('touchstart',function(e){if(e.target.closest('button'))return;start(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+vp.addEventListener('touchmove',function(e){var full=document.documentElement.classList.contains('full');move(e.touches[0].clientX,e.touches[0].clientY,full);if(full&&e.cancelable)e.preventDefault()},{passive:false});
+vp.addEventListener('touchend',end);vp.addEventListener('touchcancel',end);
+vp.addEventListener('mousedown',function(e){if(e.target.closest('button'))return;start(e.clientX,e.clientY);e.preventDefault()});addEventListener('mousemove',function(e){move(e.clientX,e.clientY,true)});addEventListener('mouseup',end);
+addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){spin=false;yaw+=e.key==='ArrowLeft'?6:-6;draw()}else if(e.key==='Escape'&&document.documentElement.classList.contains('full'))$('fs').click()});
+addEventListener('resize',draw);
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm)spin=false;
+function tick(t){requestAnimationFrame(tick);var s=Math.min(.05,(t-last)/1000||0);last=t;if(spin&&ready){yaw+=s*4;draw()}else if(!down&&Math.abs(vel)>.02){vel*=.94;yaw+=vel;draw()}}
+if(!init())$('fs').hidden=true;requestAnimationFrame(tick);set();window.__t={y:function(v,p){spin=false;yaw=v;pitch=p||0;draw()},ok:function(){return ready}};
+})();
+</script></body></html>
