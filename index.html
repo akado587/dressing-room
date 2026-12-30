@@ -20,6 +20,7 @@ h2{font-size:20px;line-height:1.35;margin:26px 0 4px;font-weight:600}.d{margin:0
 table{border-collapse:collapse;width:100%;max-width:560px}td{padding:8px 0;border-bottom:1px solid #e3dbd0}td:last-child{text-align:left;font-weight:600}
 .g{margin:14px -5px 0;overflow:hidden}.g figure{float:right;width:50%;margin:0;padding:5px}.g img{display:block;width:100%;height:auto;border-radius:10px;background:#e6ded3}.g figcaption{font-size:14px;color:#5f5347;padding-top:3px}
 .pdf{display:block;text-align:center;background:#6b4a2f;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:14px;margin:26px 0 10px}.s{font-size:14px;color:#5f5347;padding-bottom:34px}
+@media(min-width:1000px){html:not(.full) #vp{max-width:980px;margin-left:auto;margin-right:auto;border-radius:12px;min-height:420px}}
 @media(max-width:560px){#pick button{font-size:12.5px;margin-left:6px}.g figure{width:100%}#pts button{padding:0 10px;font-size:15px}h1{font-size:19px}.seg button{padding:0 13px}}
 </style></head><body>
 <div class="in"><header><h1>غرفة الملابس</h1><div class="seg" role="group" aria-label="الإضاءة"><button id="e">مساء</button><button id="d">نهار</button></div></header><div id="pick" role="group" aria-label="اختر الشكل"></div></div>
@@ -49,7 +50,7 @@ gl.attachShader(g,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;un
 gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS)){gl=null;return false}gl.useProgram(g);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(g,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
 U.m=gl.getUniformLocation(g,'m');U.a=gl.getUniformLocation(g,'a');for(var i=0;i<6;i++)gl.uniform1i(gl.getUniformLocation(g,'t'+i),i);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);return true}
 function draw(){if(!gl||!ready)return;var w=vp.clientWidth,h=vp.clientHeight,r=Math.min(window.devicePixelRatio||1,2),W=Math.round(w*r),H=Math.round(h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
-var ty=w<h?Math.tan(39*Math.PI/180):Math.min(Math.tan(34*Math.PI/180),1.15*h/w),y=yaw*Math.PI/180,x=pitch*Math.PI/180,cy=Math.cos(y),sy=Math.sin(y),cx=Math.cos(x),sx=Math.sin(x);
+var ty=w<h?Math.tan(39*Math.PI/180):Math.min(Math.tan(34*Math.PI/180),1.4*h/w),y=yaw*Math.PI/180,x=pitch*Math.PI/180,cy=Math.cos(y),sy=Math.sin(y),cx=Math.cos(x),sx=Math.sin(x);
 gl.uniform2f(U.a,ty*w/h,ty);gl.uniformMatrix3fv(U.m,false,[cy,0,-sy,sy*sx,cx,cy*sx,sy*cx,-sx,cy*cx]);gl.drawArrays(gl.TRIANGLES,0,3)}
 function flat(){$('hint').hidden=true;$('pts').hidden=true;cv.style.display='none';vp.className='flat';vp.style.backgroundImage='url(pic/'+D[k].i+'_front_'+l+'.jpg)'}
 function load(){if(!gl)return flat();var my=++turn,n=0,I=[],w=setTimeout(function(){if(my===turn)$('wait').hidden=false},250);
